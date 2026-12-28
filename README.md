@@ -1,5 +1,7 @@
 # Tuple: chat with your SQL database
 
+**Live website:** https://asktuple.vercel.app
+
 Ask questions about your data in plain English. Tuple writes the SQL, runs it safely and shows you the answer with the query behind it.
 
 You can also chat with Google Sheets and documents.
