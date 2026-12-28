@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Tuple global stylesheet (Tailwind v4). Light only, orange and grey colour scheme.
+   Order matters:
+   1. Tailwind (declares the layers: theme, base, components, utilities)
+   2. tokens.css   unlayered, so kit variables beat Tailwind's theme layer
+   3. base.css     in @layer base, so utilities override element defaults
+   4. components   in @layer components, so utilities override kit classes
+   ========================================================================== */
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css" layer(base);
+@import "../styles/components.css" layer(components);
+
+/* Tailwind ships its own `container` utility (width 100% + breakpoint max-widths) in the
+   utilities layer, which would beat the kit's .container. Redefine it as the same 1080px column the .wrap sections use. */
+@utility container {
+  width: min(100% - 40px, 1080px);
+  margin-inline: auto;
+  max-width: none;
+  @media (min-width: 768px) { width: min(100% - 64px, 1080px); }
+}
+
+/* The dark variant only applies inside an explicit .dark ancestor. It never follows the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* ---------- Colours: kit roles ---------- */
+  --color-tx: var(--color-tx);
+  --color-focus: var(--color-focus);
+  --color-focus: var(--color-focus);
+  --color-tx-secondary: var(--color-tx-secondary);
+  --color-tx-tertiary: var(--color-tx-tertiary);
+  --color-tx-muted: var(--color-tx-muted);
+  --color-tx-inverse: var(--color-tx-inverse);
+  --color-tx-brand: var(--color-tx-brand);
+  --color-tx-accent: var(--color-tx-accent);
+  --color-bg: var(--color-bg);
+  --color-sf: var(--color-sf);
+  --color-sf-white: var(--color-sf-white);
+  --color-sf-secondary: var(--color-sf-secondary);
+  --color-sf-tertiary: var(--color-sf-tertiary);
+  --color-sf-quaternary: var(--color-sf-quaternary);
+  --color-st: var(--color-st);
+  --color-st-secondary: var(--color-st-secondary);
+  --color-ink: var(--color-ink);
+  --color-ink-deep: var(--color-ink-deep);
+  --color-ink-auth: var(--color-ink-auth);
+
+  /* ---------- Colours: palettes (override Tailwind defaults on purpose) ---------- */
+  --color-indigo-50: var(--indigo-50);
+  --color-indigo-100: var(--indigo-100);
+  --color-indigo-200: var(--indigo-200);
+  --color-indigo-300: var(--indigo-300);
+  --color-indigo-400: var(--indigo-400);
+  --color-indigo-500: var(--indigo-500);
+  --color-indigo-600: var(--indigo-600);
+  --color-indigo-700: var(--indigo-700);
+  --color-indigo-800: var(--indigo-800);
+  --color-indigo-900: var(--indigo-900);
+  --color-indigo-950: var(--indigo-950);
+
+  --color-blue-50: var(--blue-50);
+  --color-blue-100: var(--blue-100);
+  --color-blue-200: var(--blue-200);
+  --color-blue-300: var(--blue-300);
+  --color-blue-400: var(--blue-400);
+  --color-blue-500: var(--blue-500);
+  --color-blue-600: var(--blue-600);
+  --color-blue-700: var(--blue-700);
+  --color-blue-800: var(--blue-800);
+  --color-blue-900: var(--blue-900);
+  --color-blue-950: var(--blue-950);
+
+  --color-sky-50: var(--sky-50);
+  --color-sky-100: var(--sky-100);
+  --color-sky-200: var(--sky-200);
+  --color-sky-300: var(--sky-300);
+  --color-sky-400: var(--sky-400);
+  --color-sky-500: var(--sky-500);
+  --color-sky-600: var(--sky-600);
+  --color-sky-700: var(--sky-700);
+
+  --color-green-50: var(--green-50);
+  --color-green-100: var(--green-100);
+  --color-green-200: var(--green-200);
+  --color-green-300: var(--green-300);
+  --color-green-400: var(--green-400);
+  --color-green-500: var(--green-500);
+  --color-green-600: var(--green-600);
+  --color-green-700: var(--green-700);
+  --color-green-800: var(--green-800);
+  --color-green-900: var(--green-900);
+
+  --color-red-50: var(--red-50);
+  --color-red-100: var(--red-100);
+  --color-red-200: var(--red-200);
+  --color-red-300: var(--red-300);
+  --color-red-400: var(--red-400);
+  --color-red-500: var(--red-500);
+  --color-red-600: var(--red-600);
+  --color-red-700: var(--red-700);
+
+  --color-yellow-50: var(--yellow-50);
+  --color-yellow-100: var(--yellow-100);
+  --color-yellow-200: var(--yellow-200);
+  --color-yellow-300: var(--yellow-300);
+  --color-yellow-400: var(--yellow-400);
+  --color-yellow-500: var(--yellow-500);
+  --color-yellow-600: var(--yellow-600);
+  --color-yellow-700: var(--yellow-700);
+
+  --color-pink-50: var(--pink-50);
+  --color-pink-100: var(--pink-100);
+  --color-pink-200: var(--pink-200);
+  --color-pink-300: var(--pink-300);
+  --color-pink-400: var(--pink-400);
+  --color-pink-500: var(--pink-500);
+  --color-pink-600: var(--pink-600);
+  --color-pink-700: var(--pink-700);
+
+  --color-grey-50: var(--grey-50);
+  --color-grey-100: var(--grey-100);
+  --color-grey-200: var(--grey-200);
+  --color-grey-300: var(--grey-300);
+  --color-grey-400: var(--grey-400);
+  --color-grey-500: var(--grey-500);
+  --color-grey-600: var(--grey-600);
+  --color-grey-700: var(--grey-700);
+  --color-grey-800: var(--grey-800);
+  --color-grey-900: var(--grey-900);
+  --color-grey-950: var(--grey-950);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* ---------- Fonts ---------- */
+  --font-display: var(--font-geist), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-geist), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), Consolas, ui-monospace, monospace;
+
+  /* ---------- Weights ---------- */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  /* ---------- Kit text sizes (with their kit line heights) ---------- */
+  --text-2xs: 10px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-caption: 14px;
+  --text-caption--line-height: 1.55;
+  --text-nav: 15px;
+  --text-nav--line-height: 1.5;
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.65;
+  --text-lead: 20px;
+  --text-lead--line-height: 1.75;
+  --text-heading-card: 20px;
+  --text-heading-card--line-height: 1.3;
+  --text-heading-4: 22px;
+  --text-heading-4--line-height: 1.3;
+  --text-heading-3: 24px;
+  --text-heading-3--line-height: 1.3;
+  --text-heading-feature: 26px;
+  --text-heading-feature--line-height: 1.2;
+  --text-heading-sub: 28px;
+  --text-heading-sub--line-height: 1.2;
+  --text-heading-section: 36px;
+  --text-heading-section--line-height: 1.2;
+  --text-heading-2: 40px;
+  --text-heading-2--line-height: 1.15;
+  --text-heading-hero-sm: 44px;
+  --text-heading-hero-sm--line-height: 1.05;
+  --text-heading-metric: 48px;
+  --text-heading-metric--line-height: 1.1;
+  --text-heading-hero: 64px;
+  --text-heading-hero--line-height: 1.05;
+
+  /* ---------- Tracking ---------- */
+  --tracking-hero: -0.045em;
+  --tracking-heading: -0.04em;
+  --tracking-card: -0.015em;
+  --tracking-eyebrow: 0.17em;
+  --tracking-wordmark: -0.035em;
+
+  /* ---------- Radius (kit names that Tailwind lacks) ---------- */
+  --radius-card: 10px;
+  --radius-card-lg: 14px;
+  --radius-pill-card: 10px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-card: 0 0 40px 0 #0000000f;
+  --shadow-card-hover: 0 8px 40px -4px #0000001f;
+  --shadow-btn-ink: none;
+  --shadow-btn-soft: inset 0 0 0 1px #aeb7be;
+  --shadow-btn-outline: inset 0 0 0 1px #aeb7be;
+  --shadow-focus: 0 0 0 3px #1f6feb40;
+  --shadow-focus-error: 0 0 0 3px #f8717126;
+  --shadow-tab-active: inset 0 0 6px rgba(0,0,0,0.08), 0 0 0 1px #d9dee2;
+
+  /* ---------- Easing ---------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-reveal: cubic-bezier(0.25, 1, 0.5, 1);
+}

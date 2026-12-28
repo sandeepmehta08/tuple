@@ -1,0 +1,30 @@
+{
+  "name": "tuple-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tuple - chat with your SQL database, Google Sheets and documents",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "postinstall": "node scripts/link-web-native-deps.cjs",
+    "dev": "turbo dev --filter=@tuple/web --filter=@tuple/api",
+    "local": "node scripts/local.mjs",
+    "sample-db": "node scripts/sample-db.mjs",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "typecheck": "turbo typecheck"
+  },
+  "devDependencies": {
+    "@kilocode/cli": "^7.3.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.0.0",
+    "sharp": "^0.35.5"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "npm@10.5.0"
+}

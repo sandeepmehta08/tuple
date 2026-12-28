@@ -1,0 +1,48 @@
+{
+  "name": "@tuple/api",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx --watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "node --import tsx --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tuple/brain": "file:../../packages/brain",
+    "@tuple/ingestor": "file:../../packages/ingestor",
+    "@tuple/models": "file:../../packages/models",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.4.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.0",
+    "mongoose": "^8.0.0",
+    "zod": "^4.3.6",
+    "@tuple/contracts": "file:../../packages/contracts",
+    "helmet": "^8.3.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "cookie-parser": "^1.4.7",
+    "google-auth-library": "^9.15.1"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^20.10.0",
+    "tsx": "^4.6.2",
+    "typescript": "^5.3.2",
+    "supertest": "^7.3.1",
+    "@types/supertest": "^7.2.1",
+    "@types/cookie-parser": "^1.4.10",
+    "pino-pretty": "^13.2.0",
+    "mongodb-memory-server": "^10.4.3"
+  }
+}

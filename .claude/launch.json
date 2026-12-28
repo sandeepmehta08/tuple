@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "sample-db", "runtimeExecutable": "npm", "runtimeArgs": ["run", "sample-db"], "port": 5433 },
+    { "name": "tuple", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+  ]
+}
