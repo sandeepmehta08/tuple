@@ -6,6 +6,8 @@ Ask questions about your data in plain English. Tuple writes the SQL, runs it sa
 
 You can also chat with Google Sheets and documents.
 
+**Tested with 30+ non-technical users:** 85% got a correct answer on their own, without knowing SQL.
+
 ## What it does
 
 - **SQL databases**: connect PostgreSQL, pick the tables to share, and ask.

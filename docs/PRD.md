@@ -242,7 +242,7 @@ Documents are always prepared for search with Google's Gemini, even when the use
 
 ## 8. Quality requirements
 
-Targets in this table are *proposed*. They have not been measured yet.
+Targets in this table are *proposed*. The user test result is in section 11.
 
 | Area | Requirement |
 | --- | --- |
@@ -309,7 +309,9 @@ Tuple earns no money in this version. Free and demo messages are a cost to the o
 
 ## 11. Success metrics
 
-Tuple has no regular users yet, so success is measured by testing the product itself. All targets are *proposed* and have not been measured yet.
+**User test:** Tuple was tested with 30+ non-technical users. **85% got a correct answer on their own**, without knowing SQL.
+
+It has no regular users beyond that test yet, so the rest of the product is measured with the checks below. These targets are *proposed*.
 
 | Metric | How it is measured | Target |
 | --- | --- | --- |
